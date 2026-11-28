@@ -6,22 +6,22 @@
 #
 #set -x
 
-## Added Python3 in AppImage to qbittorrent configuration folder
+echo -en "\n Add Python3 in configuration or remove? 1 - Add, 2 Remove: "
+read option_run
 
-#set -x
 cd ~/.config/qBittorrent/
 
-link_AppImage="https://github.com/ryuuzaki42/Python_to_make_AppImage/releases/download/06/python3.13.3-cp313-cp313-manylinux2014_x86_64.AppImage"
-wget -c "$link_AppImage"
+if [ "$option_run" == 1 ]; then
+    echo -e "\n Adding python3 in AppImage to: $PWD\n"
+    link_AppImage="https://github.com/ryuuzaki42/Python_to_make_AppImage/releases/download/06/python3.13.3-cp313-cp313-manylinux2014_x86_64.AppImage"
+    wget -q -c "$link_AppImage"
 
-file_AppImage=$(ls python3.*.AppImage)
-chmod +x "$file_AppImage"
+    file_AppImage=$(ls python3.*.AppImage)
+    chmod +x "$file_AppImage"
 
-# Backup configuration
-cp qBittorrent.conf qBittorrent.conf.back
+    # Backup configuration
+    cp qBittorrent.conf qBittorrent.conf.back
 
-# Update qBittorrent configuration
-sed -i 's|pythonExecutablePath=.*|pythonExecutablePath='$PWD/$file_AppImage'|' qBittorrent.conf
+    # Update qBittorrent configuration
+    sed -i 's|pythonExecutablePath=.*|pythonExecutablePath='$PWD/$file_AppImage'|' qBittorrent.conf
 
-# Check
-#grep "pythonExecutablePath" qBittorrent.conf
