@@ -2,7 +2,7 @@
 #
 # Last update: 28/11/2026
 #
-# Added Python3 in AppImage to qbittorrent configuration folder
+# Added Python3 in AppImage to qBittorrent configuration folder
 #
 #set -x
 
@@ -13,6 +13,7 @@ cd ~/.config/qBittorrent/
 
 if [ "$option_run" == 1 ]; then
     echo -e "\n Adding python3 in AppImage to: $PWD\n"
+
     link_AppImage="https://github.com/ryuuzaki42/Python_to_make_AppImage/releases/download/06/python3.13.3-cp313-cp313-manylinux2014_x86_64.AppImage"
     wget -q -c "$link_AppImage"
 
@@ -29,7 +30,11 @@ if [ "$option_run" == 1 ]; then
     #grep "pythonExecutablePath" qBittorrent.conf
 elif [ "$option_run" == 2 ]; then
     echo -e "\n Removing python3 in AppImage to: $PWD\n"
+
+    # Delete the Python3 in AppImage file
     rm python3.*.AppImage
+
+    # Remove part of configuration with pythonExecutablePath
     sed -i 's|pythonExecutablePath=.*|pythonExecutablePath=|' qBittorrent.conf
 else
     echo -e "\n Error: option \"$option_run\" not found\n"
