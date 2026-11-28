@@ -25,3 +25,14 @@ if [ "$option_run" == 1 ]; then
     # Update qBittorrent configuration
     sed -i 's|pythonExecutablePath=.*|pythonExecutablePath='$PWD/$file_AppImage'|' qBittorrent.conf
 
+    # Check
+    #grep "pythonExecutablePath" qBittorrent.conf
+elif [ "$option_run" == 2 ]; then
+    echo -e "\n Removing python3 in AppImage to: $PWD\n"
+    rm python3.*.AppImage
+    sed -i 's|pythonExecutablePath=.*|pythonExecutablePath=|' qBittorrent.conf
+else
+    echo -e "\n Error: option \"$option_run\" not found\n"
+    exit 1
+fi
+echo -e "Done\n"
