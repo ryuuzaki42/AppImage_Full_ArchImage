@@ -1,4 +1,10 @@
 #!/bin/bash
+#
+# Last update: 28/11/2026
+#
+# Added Python3 in AppImage to qbittorrent configuration folder
+#
+#set -x
 
 ## Added Python3 in AppImage to qbittorrent configuration folder
 
